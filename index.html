@@ -22,7 +22,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gemini Star Remover | Exioraa</title>
-<meta name="description" content="Remove the star from the corner of your own Gemini images. Runs in your browser, nothing is uploaded.">
+<meta name="description" content="Remove the star from the corner of your own Gemini images and videos. Runs in your browser, nothing is uploaded.">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 28 28'%3E%3Crect x='-3' y='-3' width='28' height='28' rx='6' fill='%230B0B0B'/%3E%3Crect width='9.5' height='9.5' rx='2' fill='%23D6282F'/%3E%3Crect x='12.5' width='9.5' height='9.5' rx='2' fill='%23fff'/%3E%3Crect y='12.5' width='9.5' height='9.5' rx='2' fill='%23fff'/%3E%3Crect x='12.5' y='12.5' width='9.5' height='9.5' rx='4.75' fill='%23D6282F'/%3E%3C/svg%3E">
 <style>
@@ -138,6 +138,23 @@ footer .c a{color:#fff;text-decoration:none}
 dialog{border:0;border-radius:16px;padding:16px;background:#fff;color:var(--ink);max-width:min(94vw,900px)}
 dialog img{max-width:100%;max-height:70vh;display:block;border-radius:12px}dialog p{margin:14px 2px;font-size:15px;color:var(--steel)}dialog::backdrop{background:rgba(11,11,11,.85)}
 
+/* ---------- video ---------- */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--graphite)}
+.tabs button{min-height:44px;padding:0 20px;color:var(--silver)}.tabs button:hover{color:#fff}.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.facts{border-radius:16px;background:var(--graphite);padding:32px;display:grid;gap:24px}
+.facts h2{font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.2;margin:8px 0 4px}.facts p{color:var(--silver);font-size:15.5px}
+.free{margin-bottom:22px}
+.lock{background:#fff;color:var(--ink);border-radius:16px;padding:24px;display:grid;gap:8px}.lock h2{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.2}.lock p{color:#3a3a3a;font-size:15.5px}
+#vwork{height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;grid-template-areas:"top top" "view side"}
+.vstage{cursor:default}.vstage.on{cursor:ew-resize}
+.vbox{position:absolute;left:0;top:0;transform-origin:0 0}.vbox video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.vbar{display:flex;align-items:center;gap:12px;flex:none}
+.vbar button{padding:0;width:44px;flex:none;background:var(--graphite)}.vbar button:hover:not([disabled]){background:#2a2a2a}.vbar svg{width:18px;height:18px}
+.vbar input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--red);background:none;cursor:pointer}
+.vbar span{font-size:14px;color:var(--silver);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vprog{height:6px;border-radius:6px;background:#2c2c2c;overflow:hidden;margin-top:16px}.vprog b{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
+
 @media (max-width:920px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:48px;align-content:start}.demo{justify-self:center;width:min(100%,480px)}
   
@@ -157,6 +174,8 @@ dialog img{max-width:100%;max-height:70vh;display:block;border-radius:12px}dialo
   .top{padding-inline:12px;gap:6px}.top .logo div,.track,#add .t{display:none}#add{padding:0 13px}.prog{font-size:14px}
   .hint{font-size:14px;padding-left:16px}.lab{top:12px}
 }
+@media (max-width:920px){#vwork{height:auto;min-height:100dvh;display:flex;flex-direction:column}}
+@media (max-width:640px){.tabs button{padding:0 14px;font-size:14px}.nav .logo i,.nav .logo sup{display:none}.facts{padding:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -166,7 +185,7 @@ dialog img{max-width:100%;max-height:70vh;display:block;border-radius:12px}dialo
 <div id="start">
   <header class="hero">
     <div class="glow" aria-hidden="true"></div>
-    <div class="wrap"><a class="logo" href="https://exioraa.com" target="_blank" rel="noopener" aria-label="Exioraa Agency"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" style="width:26px;height:26px;stroke:none"><rect width="9.5" height="9.5" rx="2" fill="#D6282F"/><rect x="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect y="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="4.75" fill="#D6282F"/></svg><div>Exioraa<i>Agency</i><sup>®</sup></div></a></div>
+    <div class="wrap nav"><a class="logo" href="https://exioraa.com" target="_blank" rel="noopener" aria-label="Exioraa Agency"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" style="width:26px;height:26px;stroke:none"><rect width="9.5" height="9.5" rx="2" fill="#D6282F"/><rect x="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect y="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="4.75" fill="#D6282F"/></svg><div>Exioraa<i>Agency</i><sup>®</sup></div></a><div class="tabs" role="group" aria-label="What to clean"><button data-tab="image" aria-pressed="true">Images</button><button data-tab="video" aria-pressed="false">Video</button></div></div>
     <div class="wrap hero-grid">
       <div>
         <h1>Remove the Gemini star<span class="red">.</span></h1>
@@ -219,6 +238,46 @@ dialog img{max-width:100%;max-height:70vh;display:block;border-radius:12px}dialo
       <button class="quiet" id="replay">Replay</button><button class="quiet" id="remove">Remove image</button>
     </div>
     <div class="keys"><span>Left and right arrows switch images.</span><span>Scroll on the image to zoom.</span></div>
+  </aside>
+</div>
+<input id="vfile" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" aria-label="Choose a video" tabindex="-1">
+<div id="vstart" hidden>
+  <header class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap nav"><a class="logo" href="https://exioraa.com" target="_blank" rel="noopener" aria-label="Exioraa Agency"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" style="width:26px;height:26px;stroke:none"><rect width="9.5" height="9.5" rx="2" fill="#D6282F"/><rect x="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect y="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="4.75" fill="#D6282F"/></svg><div>Exioraa<i>Agency</i><sup>®</sup></div></a><div class="tabs" role="group" aria-label="What to clean"><button data-tab="image" aria-pressed="false">Images</button><button data-tab="video" aria-pressed="true">Video</button></div></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill on free" id="vfree">Free for now</span>
+        <h1>Remove the star from video<span class="red">.</span></h1>
+        <p class="lede">Add a Gemini video and get it back without the star. Sound and timing stay the same, and nothing is uploaded.</p>
+        <div class="drop" id="vdrop"><span><strong>Add your video</strong><small>Drop or choose. MP4 or MOV.</small></span><button class="primary" id="vchoose">Choose video</button></div>
+        <div class="lock" id="vlock" hidden><h2>Video is a premium feature</h2><p>Access opens after payment. Payment is not set up yet, so there is nothing to buy here.</p></div>
+      </div>
+      <div class="facts">
+        <div><span class="mono red">[01]</span><h2>One fixed correction</h2><p>The star is measured once, then removed the same way in every frame, so it does not flicker.</p></div>
+        <div><span class="mono red">[02]</span><h2>Original sound</h2><p>The audio is copied as it is, not saved again.</p></div>
+        <div><span class="mono red">[03]</span><h2>What works</h2><p>H.264 MP4 or MOV with the star in the bottom right corner. This is a draft: keep your original file.</p></div>
+      </div>
+    </div>
+  </header>
+  <section class="below"><div class="wrap"><div class="notes" style="margin-top:0"><p>The hidden SynthID mark inside the video is not targeted. Content credentials stored in the file are not carried over.</p><p>Use it on videos you made yourself. If AI made a video, say so when you post it.</p></div></div></section>
+  <footer><div class="wrap"><p class="c"><a href="mailto:connect@exioraa.com">connect@exioraa.com</a> · <a href="https://exioraa.com" target="_blank" rel="noopener">exioraa.com</a></p></div></footer>
+</div>
+<div id="vwork" hidden>
+  <header class="top"><button class="logo" id="vhome" aria-label="Back to start" title="Back to start"><svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" style="width:26px;height:26px;stroke:none"><rect width="9.5" height="9.5" rx="2" fill="#D6282F"/><rect x="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect y="12.5" width="9.5" height="9.5" rx="2" fill="#fff"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="4.75" fill="#D6282F"/></svg><div>Exioraa<i>Agency</i><sup>®</sup></div></button><div class="prog"></div><button class="line" id="vnew">New video</button></header>
+  <section class="view" aria-label="Video preview">
+    <div class="stage vstage" id="vstage"><div class="vbox" id="vbox"><video id="vA" playsinline preload="auto"></video><video id="vB" playsinline muted preload="auto" aria-hidden="true"></video></div>
+      <span class="pill lab b" id="vlB">Before</span><span class="pill on lab a" id="vlA">After</span>
+      <div class="split" id="vsplit" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100"><span><svg viewBox="0 0 20 20"><path d="M7 5 2.5 10 7 15M13 5l4.5 5-4.5 5"/></svg></span></div>
+      <div class="seg zoom" id="vzoom" role="group" aria-label="Zoom"><button id="vzStar" aria-pressed="false">Close-up</button><button id="vzFull" aria-pressed="true">Full video</button></div>
+    </div>
+    <div class="vbar"><button id="vplay" aria-label="Play"></button><input id="vseek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="vtime">0:00 / 0:00</span><button id="vmute" aria-label="Mute"></button></div>
+  </section>
+  <aside class="side">
+    <div><div aria-live="polite"><h2 id="vtitle"></h2></div><p class="msg" id="vmsg"></p><div class="vprog" id="vprog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><b></b></div></div>
+    <div class="file"><b id="vname"></b><span id="vinfo"></span></div>
+    <div class="savebar"><button class="primary" id="vsave"><svg viewBox="0 0 20 20"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 17h12"/></svg><span>Save video</span></button><button class="line" id="vcancel" style="width:100%">Cancel</button></div>
+    <div class="keys"><span>Watch it once before you use it.</span><span>Keep this tab open while it works.</span></div>
   </aside>
 </div>
 <div class="over" id="over" hidden>Drop to add<span class="red">.</span></div>
@@ -480,6 +539,185 @@ function cornerSize(w, h) { const mn = Math.min(w, h); return Math.min(mn, Math.
 
 
 </script>
+<script id="vengine">
+const removeStarFromVideo = (() => {
+// ---- Video engine: no libraries. Reads MP4/MOV, edits the star area of every frame, writes MP4 ----
+// Audio and every other track are copied byte for byte. Each frame keeps its exact original time.
+const fail = (code, text) => Object.assign(new Error(text), { code });
+const four = (d, o) => String.fromCharCode(d.getUint8(o), d.getUint8(o + 1), d.getUint8(o + 2), d.getUint8(o + 3));
+const viewOf = u => new DataView(u.buffer, u.byteOffset, u.byteLength);
+function boxesIn(u, from = 0, to = u.length) { // [{ type, start, body, end }]
+  const d = viewOf(u), out = []; for (let o = from; o + 8 <= to;) { let n = d.getUint32(o), head = 8; if (n === 1) { n = Number(d.getBigUint64(o + 8)); head = 16; } else if (n === 0) n = to - o; if (n < head || o + n > to) break; out.push({ type: four(d, o + 4), start: o, body: o + head, end: o + n }); o += n; } return out; }
+const find = (u, b, ...path) => { for (const t of path) { b = boxesIn(u, b.body, b.end).find(x => x.type === t); if (!b) return null; } return b; };
+const join = list => { const n = list.reduce((s, x) => s + x.length, 0), u = new Uint8Array(n); let o = 0; for (const x of list) { u.set(x, o); o += x.length; } return u; };
+const box = (type, ...parts) => { const body = join(parts), u = new Uint8Array(body.length + 8); viewOf(u).setUint32(0, u.length); for (let i = 0; i < 4; i++) u[4 + i] = type.charCodeAt(i); u.set(body, 8); return u; };
+const ints = (...v) => { const u = new Uint8Array(v.length * 4), d = viewOf(u); v.forEach((x, i) => d.setUint32(i * 4, x >>> 0)); return u; };
+
+async function openMp4(file) {
+  let ftyp = null, moov = null;
+  for (let o = 0; o + 8 <= file.size;) {
+    const h = new Uint8Array(await file.slice(o, o + 16).arrayBuffer()), d = viewOf(h), type = four(d, 4); let n = d.getUint32(0); if (n === 1) n = Number(d.getBigUint64(8)); else if (n === 0) n = file.size - o;
+    if (o === 0 && !["ftyp", "moov", "mdat", "wide", "free", "skip"].includes(type)) throw fail("format", "This is not an MP4 or MOV video.");
+    if (n < 8) break; if (type === "moof") throw fail("format", "This MP4 is split into streaming fragments. Export it again as a normal MP4.");
+    if (type === "ftyp") ftyp = new Uint8Array(await file.slice(o, o + n).arrayBuffer()); if (type === "moov") moov = new Uint8Array(await file.slice(o, o + n).arrayBuffer()); o += n;
+  }
+  if (!moov) throw fail("format", "This video file is incomplete or not an MP4 or MOV.");
+  const root = boxesIn(moov)[0], kids = boxesIn(moov, root.body, root.end); if (kids.some(k => k.type === "mvex")) throw fail("format", "This MP4 is split into streaming fragments. Export it again as a normal MP4.");
+  const tracks = kids.filter(k => k.type === "trak").map(t => { const h = find(moov, t, "mdia", "hdlr"); return { trak: t, kind: h ? four(viewOf(moov), h.body + 8) : "" }; });
+  const video = tracks.find(t => t.kind === "vide"); if (!video) throw fail("format", "There is no video track in this file.");
+  return { file, ftyp, moov, root, kids, tracks, video };
+}
+function chunkTable(u, trak) { // where each chunk sits, and the samples in it
+  const d = viewOf(u), S = t => find(u, trak, "mdia", "minf", "stbl", t), md = find(u, trak, "mdia", "mdhd"), v1 = u[md.body] === 1, scale = d.getUint32(md.body + (v1 ? 20 : 12));
+  const sz = S("stsz"), fixed = sz ? d.getUint32(sz.body + 4) : 0, n = sz ? d.getUint32(sz.body + 8) : 0, size = i => fixed || d.getUint32(sz.body + 12 + i * 4); if (!sz) throw fail("format", "This video uses a sample table that is not supported yet.");
+  const co = S("stco") || S("co64"), wide = co.type === "co64", nc = d.getUint32(co.body + 4), sc = S("stsc"), ns = d.getUint32(sc.body + 4), chunks = [];
+  for (let c = 0, r = 0, s = 0; c < nc; c++) { while (r + 1 < ns && d.getUint32(sc.body + 8 + (r + 1) * 12) <= c + 1) r++; const count = Math.min(n - s, d.getUint32(sc.body + 12 + r * 12)), offset = wide ? Number(d.getBigUint64(co.body + 8 + c * 8)) : d.getUint32(co.body + 8 + c * 4); let bytes = 0; for (let i = 0; i < count; i++) bytes += size(s + i); chunks.push({ offset, bytes, first: s, count }); s += count; }
+  const st = S("stts"), dts = new Float64Array(n + 1); { let i = 0, t = 0; for (let e = 0; e < d.getUint32(st.body + 4); e++) { const c = d.getUint32(st.body + 8 + e * 8), q = d.getUint32(st.body + 12 + e * 8); for (let k = 0; k < c && i < n; k++) { dts[i++] = t; t += q; } } dts[n] = t; }
+  return { S, n, size, chunks, dts, scale };
+}
+function videoSamples(m) {
+  const u = m.moov, d = viewOf(u), t = chunkTable(u, m.video.trak), list = [], ct = t.S("ctts"), ss = t.S("stss");
+  for (const c of t.chunks) { let o = c.offset; for (let i = c.first; i < c.first + c.count; i++) { list.push({ offset: o, size: t.size(i), dts: t.dts[i], cts: t.dts[i], dur: t.dts[i + 1] - t.dts[i], key: !ss }); o += t.size(i); } }
+  if (ct) { const neg = u[ct.body] === 1; let i = 0; for (let e = 0; e < d.getUint32(ct.body + 4); e++) { const c = d.getUint32(ct.body + 8 + e * 8), v = neg ? d.getInt32(ct.body + 12 + e * 8) : d.getInt32(ct.body + 12 + e * 8); for (let k = 0; k < c && i < list.length; k++) list[i++].cts += v; } }
+  if (ss) for (let e = 0; e < d.getUint32(ss.body + 4); e++) { const s = list[d.getUint32(ss.body + 8 + e * 4) - 1]; if (s) s.key = true; }
+  if (!list.length) throw fail("format", "This video has no frames.");
+  const sd = t.S("stsd"), en = boxesIn(u, sd.body + 8, sd.end)[0], w = d.getUint16(en.body + 24), h = d.getUint16(en.body + 26), extra = boxesIn(u, en.body + 78, en.end), pick = x => extra.find(b => b.type === x), hex = (v, n = 2) => v.toString(16).padStart(n, "0");
+  let codec = "", description, name = en.type; const cfg = pick("avcC") || pick("hvcC") || pick("vpcC") || pick("av1C"); if (!cfg) throw fail("codec", `The video format "${name.trim()}" is not supported. Export it as H.264 MP4.`); const c = u.subarray(cfg.body, cfg.end);
+  if (cfg.type === "avcC") { codec = "avc1." + hex(c[1]) + hex(c[2]) + hex(c[3]); description = c.slice(); name = "H.264"; }
+  else if (cfg.type === "hvcC") { let r = 0, f = viewOf(c).getUint32(2); for (let i = 0; i < 32; i++) { r = (r << 1) | (f & 1); f >>>= 1; } const k = [...c.subarray(6, 12)]; while (k.length && !k[k.length - 1]) k.pop(); codec = `hvc1.${["", "A", "B", "C"][c[1] >> 6]}${c[1] & 31}.${(r >>> 0).toString(16)}.${c[1] & 32 ? "H" : "L"}${c[12]}${k.map(x => "." + x.toString(16)).join("")}`; description = c.slice(); name = "HEVC"; }
+  else if (cfg.type === "vpcC") { codec = `${en.type === "vp08" ? "vp08" : "vp09"}.${String(c[4]).padStart(2, "0")}.${String(c[5]).padStart(2, "0")}.${String(c[6] >> 4).padStart(2, "0")}`; name = "VP9"; }
+  else { codec = `av01.${c[1] >> 5}.${String(c[1] & 31).padStart(2, "0")}${c[2] & 128 ? "H" : "M"}.${c[2] & 64 ? "10" : "08"}`; name = "AV1"; }
+  const tk = find(u, m.video.trak, "tkhd"), mx = tk.body + (u[tk.body] === 1 ? 52 : 40), turned = d.getInt32(mx) !== 65536 || d.getInt32(mx + 4) !== 0 || d.getInt32(mx + 12) !== 0 || d.getInt32(mx + 16) !== 65536;
+  const keep = ["colr", "pasp"].map(pick).filter(Boolean).map(b => u.slice(b.start, b.end)), start = Math.min(...list.map(s => s.cts)), end = Math.max(...list.map(s => s.cts + s.dur));
+  return { list, w, h, codec, description, name, turned, keep, scale: t.scale, seconds: (end - start) / t.scale };
+}
+
+// ---- Decode a run of samples. onFrame gets every frame in display order ----
+async function decodeRun(file, v, samples, onFrame, stopped) {
+  let error = null, chain = Promise.resolve(), waiting = 0;
+  const dec = new VideoDecoder({ output: f => { waiting++; chain = chain.then(async () => { try { if (!error && !stopped()) await onFrame(f); } catch (e) { error = error || e; } finally { f.close(); waiting--; } }); }, error: e => { console.warn("decoder:", e.message); error = error || fail("decode", "The browser could not read a frame of this video."); } });
+  dec.configure({ codec: v.codec, codedWidth: v.w, codedHeight: v.h, ...(v.description ? { description: v.description } : {}) });
+  for (let i = 0; i < samples.length && !error && !stopped();) { // read about 4 MB at a time
+    let j = i, lo = Infinity, hi = 0; while (j < samples.length && j - i < 120) { const a = Math.min(lo, samples[j].offset), b = Math.max(hi, samples[j].offset + samples[j].size); if (j > i && b - a > 4e6) break; lo = a; hi = b; j++; }
+    const data = new Uint8Array(await file.slice(lo, hi).arrayBuffer());
+    for (; i < j && !error && !stopped(); i++) { const s = samples[i]; while ((dec.decodeQueueSize > 12 || waiting > 6) && !error && !stopped()) await new Promise(r => setTimeout(r, 2)); if (error || stopped()) break; dec.decode(new EncodedVideoChunk({ type: s.key ? "key" : "delta", timestamp: s.us, data: data.subarray(s.offset - lo, s.offset - lo + s.size) })); }
+  }
+  if (!error && !stopped()) try { await dec.flush(); } catch (e) { error = error || fail("decode", "The browser could not read a frame of this video."); }
+  await chain; if (dec.state !== "closed") dec.close(); if (error) throw error;
+}
+async function planes(f, spare) { // the frame as separate Y and colour planes, with no colour conversion
+  if (f.format !== "I420" && f.format !== "NV12") throw fail("pixels", /P1[02]/.test(f.format || "") ? "10-bit and HDR video is not supported yet. Export it as 8-bit H.264 MP4." : "This video's colour format is not supported yet. Export it as 8-bit H.264 MP4.");
+  const n = f.allocationSize(), buf = spare && spare.length === n ? spare : new Uint8Array(n), lay = await f.copyTo(buf), w = f.visibleRect.width, h = f.visibleRect.height, nv = f.format === "NV12";
+  return { buf, lay, w, h, nv, format: f.format, Y: { at: lay[0].offset, row: lay[0].stride }, C: nv ? [[lay[1].offset, lay[1].stride, 2], [lay[1].offset + 1, lay[1].stride, 2]] : [[lay[1].offset, lay[1].stride, 1], [lay[2].offset, lay[2].stride, 1]] };
+}
+
+// ---- Study the video once: where the star is, how strong it is, and what a fixed correction looks like ----
+async function studyStar(file, v, tell, stopped, all = false) {
+  const keys = []; v.list.forEach((s, i) => { if (s.key) keys.push(i); }); let runs = [v.list]; const N = v.list.length;
+  if (N > 480 && keys.length > 3) { const want = Math.min(16, keys.length); runs = Array.from({ length: want }, (_, i) => { const k = Math.floor(i * keys.length / want), a = keys[k], b = Math.min(keys[k + 1] || N, a + 24); return v.list.slice(a, b).filter((s, j) => !j || s.cts > v.list[a].cts); }); } // frames shown before the keyframe may need earlier ones
+  if (all) runs = [v.list];
+  const total = runs.reduce((n, r) => n + r.length, 0), every = Math.max(1, Math.floor(total / 48)), s = cornerSize(v.w, v.h), shots = []; let seen = 0, W = 0, H = 0;
+  for (const run of runs) await decodeRun(file, v, run, async f => { if (f.timestamp < run[0].us) return; if (seen++ % every === 0 && shots.length < 60) { const q = await planes(f); W = q.w; H = q.h; const y = new Uint8Array(s * s); for (let j = 0; j < s; j++) y.set(q.buf.subarray(q.Y.at + (H - s + j) * q.Y.row + W - s, q.Y.at + (H - s + j) * q.Y.row + W), j * s); shots.push(y); } tell(Math.min(1, seen / total)); }, stopped);
+  if (stopped() || !shots.length) return null;
+  // moving pictures blur into an even tone when averaged, the star does not: it is easy to find in the average
+  const mean = new Float32Array(s * s); for (const y of shots) for (let i = 0; i < y.length; i++) mean[i] += y[i] / shots.length;
+  const px = new Uint8ClampedArray(W * H * 4); for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) { const o = ((H - s + j) * W + W - s + i) * 4, y = (mean[j * s + i] - 16) * 1.164; px[o] = px[o + 1] = px[o + 2] = y; }
+  const b = starLocate(px, W, H, null); if (!b || !starSure(b, W, H, null)) return null;
+  const { t } = b, n = t.W, peak = t.a.reduce((m, x) => Math.max(m, x), 0), flat = edgeDist(Uint8Array.from(t.a, x => x > peak * 0.45 ? 1 : 0), n, 4), core = Array.from(t.a).filter((x, i) => x > peak * 0.45 && flat[i] > 3).sort((p, q) => p - q), top = core.length ? core[core.length >> 1] : peak, shape = Float32Array.from(t.a, x => Math.max(0, Math.min(1.25, x / top))), x0 = b.ix - t.R, y0 = b.iy - t.R, cx = x0 - (W - s), cy = y0 - (H - s), inside = Uint8Array.from(shape, x => x > 0.45 ? 1 : 0), D = edgeDist(inside, n, 9);
+  // strength and brightness: compare just inside with just outside, in each of 8 directions, over all the sampled frames
+  const IN = [], OUT = []; const sector = i => { const x = i % n - t.R, y = (i / n | 0) - t.R; return Math.floor((Math.atan2(y, x) + Math.PI) / (Math.PI / 4) - 1e-6); };
+  for (const y of shots) { const a = new Float64Array(8), an = new Float64Array(8), o = new Float64Array(8), on = new Float64Array(8); for (let i = 0; i < n * n; i++) { if (D[i] < 2 || D[i] > 5.5) continue; const k = sector(i), val = y[(cy + (i / n | 0)) * s + cx + i % n]; if (inside[i] && shape[i] > 0.85) { a[k] += val; an[k]++; } else if (shape[i] < 0.01) { o[k] += val; on[k]++; } } for (let k = 0; k < 8; k++) if (an[k] > 3 && on[k] > 3) { IN.push(a[k] / an[k]); OUT.push(o[k] / on[k]); } }
+  const avg = L => L.reduce((p, q) => p + q, 0) / L.length, mi = avg(IN), mo = avg(OUT), sd = (L, m) => Math.sqrt(L.reduce((p, q) => p + (q - m) ** 2, 0) / L.length), so = sd(OUT, mo), si = sd(IN, mi);
+  const expect = Math.min(0.9, top * Math.max(0.6, Math.min(1.3, b.g))); let A = expect; if (so > 7 && OUT.length > 60) A = Math.max(0.12, Math.min(0.88, 1 - si / so)); const P = Math.max(0, mi - (1 - A) * mo);
+  const a = Float32Array.from(shape, x => x * A), p = Float32Array.from(shape, x => x * P);
+  // Edge: where compression has softened the star. Its true strength is measured there from the video itself, pooling the 8 mirror images of each pixel.
+  const band = [], isBand = new Uint8Array(n * n), light = P / A, rim = 1 + b.size / 36; for (let i = 0; i < n * n; i++) if (D[i] <= rim) { band.push(i); isBand[i] = 1; }
+  const bridge = band.map(i => { const x = i % n, y = i / n | 0, L = []; let sum = 0; // fixed weights: straight lines across the edge to clean pixels on both sides
+    for (let k = 0; k < 8; k++) { const dx = Math.cos(k * Math.PI / 8), dy = Math.sin(k * Math.PI / 8), go = m => { for (let r = 1; r < 12; r++) { const X = Math.round(x + m * dx * r), Y = Math.round(y + m * dy * r); if (X < 0 || Y < 0 || X >= n || Y >= n) return null; if (!isBand[Y * n + X]) return [Y * n + X, r]; } return null; }, u = go(1), q = go(-1); if (!u || !q) continue; const l = u[1] + q[1], w = 1 / (l * l * l); L.push([u[0], w * q[1] / l], [q[0], w * u[1] / l]); sum += w; }
+    return L.map(([q, w]) => [q, w / sum]); });
+  const raw = (y, i) => y[(cy + (i / n | 0)) * s + cx + i % n], undo = (y, i) => (raw(y, i) - p[i]) / (1 - a[i]) - fix[i], across = (y, k) => { let v = 0; for (const [q, w] of bridge[k]) v += undo(y, q) * w; return v; };
+  const mx = t.R + b.cx - b.ix - 0.5, my = t.R + b.cy - b.iy - 0.5; // the star's middle inside the map, which can sit between two pixels
+  const twins = i => { const u = i % n - mx, w = (i / n | 0) - my, L = []; for (const [q, r] of [[u, w], [-u, w], [u, -w], [-u, -w], [w, u], [-w, u], [w, -u], [-w, -u]]) { const X = Math.round(q + mx), Y = Math.round(r + my); if (X >= 0 && Y >= 0 && X < n && Y < n && isBand[Y * n + X]) L.push(Y * n + X); } return L.length ? L : [i]; };
+  const pool = M => { const o = new Float64Array(n * n); for (const i of band) { const L = twins(i); for (const q of L) o[i] += M[q] / L.length; } return o; };
+  let move = 0; for (let i = 0; i < s * s; i += 7) { let m = 0, v2 = 0; for (const y of shots) { m += y[i]; v2 += y[i] * y[i]; } m /= shots.length; move += Math.sqrt(Math.max(0, v2 / shots.length - m * m)); } move /= Math.ceil(s * s / 7);
+  const trust = Math.max(0, Math.min(1, (move - 3) / 8)), fix = new Float32Array(n * n), edge = new Float32Array(n * n); // still pictures: a real detail could look like a leftover, so do less
+  const up = new Float64Array(n * n), dn = new Float64Array(n * n); for (const y of shots) band.forEach((i, k) => { if (!bridge[k].length) return; const B = across(y, k), d = light - B; up[i] += (raw(y, i) - B) * d; dn[i] += d * d; });
+  const U = pool(up), V = pool(dn); for (const i of band) if (V[i] > 1) { const m = Math.max(0, Math.min(0.93, U[i] / V[i])); a[i] += (m - a[i]) * trust; p[i] = a[i] * light; }
+  const left = new Float64Array(n * n), rough = new Float64Array(n * n); for (const y of shots) band.forEach((i, k) => { if (bridge[k].length) left[i] += (undo(y, i) - across(y, k)) / shots.length; }); const lf = pool(left); for (const i of band) fix[i] = lf[i] * trust;
+  for (const y of shots) band.forEach((i, k) => { if (bridge[k].length) rough[i] += Math.abs(undo(y, i) - across(y, k)) / shots.length; }); const rg = pool(rough);
+  // how much detail do the surroundings have? an edge rougher than that is noise from the star, and is smoothed over by the same amount in every frame
+  let quiet = 0, qn = 0; for (const y of shots) for (let k = 0; k < band.length; k += 3) { const i = band[k], sx = i % n + (i % n < t.R ? -1 : 1) * 16, sy = (i / n | 0) + ((i / n | 0) < t.R ? -1 : 1) * 16, o = (cy + sy) * s + cx + sx; if (cx + sx < 6 || cy + sy < 6 || cx + sx >= s - 6 || cy + sy >= s - 6) continue; quiet += Math.abs(y[o] - (y[o - 3] + y[o + 3] + y[o - 3 * s] + y[o + 3 * s]) / 4); qn++; } quiet = qn ? quiet / qn : 3;
+  for (const i of band) edge[i] = Math.max(0, Math.min(1, 1.25 * (1 - (quiet + 0.4) / Math.max(0.1, rg[i]))));
+  return { x: b.cx, y: b.cy, size: b.size, x0, y0, n, a, p, fix, edge, band, bridge, D, rim, inside, A, P, c: b.c, move, sampled: shots.length, W, H };
+}
+// The same fixed numbers are used on every frame, so nothing can flicker from one frame to the next
+function starPlan(k, lo, hi) {
+  const { n, a, p, fix, edge, band, bridge, D, rim, inside, x0, y0, W, H, A } = k, Y = [], C = [], tmp = new Float32Array(n * n), ok = i => { const x = x0 + i % n, y = y0 + (i / n | 0); return x >= 0 && y >= 0 && x < W && y < H; };
+  for (let i = 0; i < n * n; i++) if (ok(i)) Y.push([i, x0 + i % n, y0 + (i / n | 0), 1 / (1 - a[i]), p[i] / (1 - a[i]) + fix[i], a[i] > 0.004 || Math.abs(fix[i]) > 0.3 || edge[i] > 0.02]);
+  const seams = band.map((i, q) => [i, edge[i], bridge[q]]).filter(q => q[1] > 0.02 && q[2].length && ok(q[0]));
+  const soft = Math.max(0, Math.min(1, (A - 0.4) / 0.35)) * 0.65, core = []; if (soft > 0) for (let i = 0; i < n * n; i++) if (inside[i] && D[i] > rim) core.push(i); // a strong star multiplies compression noise below it
+  // colour planes are half size
+  const cw = (n >> 1) + 2, bx = x0 >> 1, by = y0 >> 1, m = new Float32Array(cw * cw), dirty = new Uint8Array(cw * cw), cs = Math.max(0, Math.min(1, (A - 0.28) / 0.25)), good = (x, y) => bx + x >= 0 && by + y >= 0 && bx + x < W >> 1 && by + y < H >> 1;
+  for (let y = 0; y < cw; y++) for (let x = 0; x < cw; x++) { let s = 0, e = 0; for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const X = (bx + x) * 2 + i - x0, Q = (by + y) * 2 + j - y0; if (X >= 0 && Q >= 0 && X < n && Q < n) { s += a[Q * n + X] / 4; if (D[Q * n + X] <= 2) e = 1; } } m[y * cw + x] = s; dirty[y * cw + x] = e; }
+  for (let y = 0; y < cw; y++) for (let x = 0; x < cw; x++) { const c = y * cw + x; if (!good(x, y)) continue; const L = []; if ((m[c] > 0.004 || dirty[c]) && cs > 0) { for (let r = 2; r <= 14 && L.length < (A > 0.5 ? 12 : 6); r++) { L.length = 0; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Q = y + j; if (X >= 0 && Q >= 0 && X < cw && Q < cw && good(X, Q) && !dirty[Q * cw + X] && (A <= 0.5 || m[Q * cw + X] < 0.01)) L.push([Q * cw + X, 1 / (1 + i * i + j * j)]); } } const t = L.reduce((q, e) => q + e[1], 0); for (const e of L) e[1] /= t; } C.push([c, bx + x, by + y, 1 / (1 - Math.min(0.93, m[c])), L]); }
+  const ct = new Float32Array(cw * cw);
+  return q => { const b = q.buf, put = (o, v) => { b[o] = v < lo ? lo : v > hi ? hi : v + 0.5; };
+    for (const [i, x, y, k1, k2] of Y) tmp[i] = b[q.Y.at + y * q.Y.row + x] * k1 - k2;
+    const late = []; for (const [i, w, L] of seams) { let v = 0; for (const [j, g] of L) v += tmp[j] * g; late.push(tmp[i] + (v - tmp[i]) * w); } seams.forEach((e, j) => { tmp[e[0]] = late[j]; });
+    if (soft) { const v = core.map(i => { let t = 0; for (let j = -1; j <= 1; j++) t += tmp[i + j * n - 1] + tmp[i + j * n] + tmp[i + j * n + 1]; return tmp[i] + (t / 9 - tmp[i]) * soft; }); core.forEach((i, j) => { tmp[i] = v[j]; }); }
+    for (const [i, x, y, , , on] of Y) if (on) put(q.Y.at + y * q.Y.row + x, tmp[i]);
+    for (const [at, row, st] of q.C) { for (const [c, x, y, k1] of C) ct[c] = 128 + (b[at + y * row + x * st] - 128) * k1; for (const [c, x, y, , L] of C) if (m[c] > 0.004 || L.length) { let v = ct[c]; if (L.length) { let t = 0; for (const [j, g] of L) t += ct[j] * g; v += (t - v) * (dirty[c] ? cs : cs * (A > 0.5 ? 0.9 : 0.7)); } b[at + y * row + x * st] = v < 0 ? 0 : v > 255 ? 255 : v + 0.5; } }
+  };
+}
+
+async function encoderFor(v, fps, bitrate) {
+  const mb = Math.ceil(v.w / 16) * Math.ceil(v.h / 16), rate = mb * fps, level = [[3600, 108000, 31], [8192, 245760, 40], [8704, 522240, 42], [22080, 589824, 50], [36864, 983040, 51], [36864, 2073600, 52]].find(l => mb <= l[0] && rate <= l[1]); if (!level) throw fail("size", "This video is too large or too fast to save. The limit is about 4K at 60 frames a second.");
+  for (const profile of ["6400", "4d00", "4200", "42e0"]) { const c = { codec: "avc1." + profile + level[2].toString(16).padStart(2, "0"), width: v.w, height: v.h, bitrate, framerate: fps, latencyMode: "quality", bitrateMode: "variable", avc: { format: "avc" } }; try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch (e) { /* try the next one */ } }
+  throw fail("encode", "This browser cannot save H.264 video at this size.");
+}
+
+// ---- Write the new file. Only the picture track is new, everything else is the original bytes ----
+function writeMp4(m, v, out, avcC) {
+  const u = m.moov, order = [...out].sort((p, q) => p.cts - q.cts), first = order[0].cts, big = m.file.size + order.reduce((n, s) => n + s.size, 0) > 4e9;
+  const stts = [], deltas = order.map((s, i) => i + 1 < order.length ? order[i + 1].cts - s.cts : s.dur); for (const x of deltas) { const l = stts[stts.length - 1]; if (l && l[1] === x) l[0]++; else stts.push([1, x]); }
+  const PER = Math.max(1, Math.round(order.length / v.seconds / 2)), pieces = [], vChunks = []; for (let i = 0; i < order.length; i += PER) { const g = order.slice(i, i + PER); vChunks.push(g.length); pieces.push({ t: (g[0].cts - first) / v.scale, track: m.video, k: vChunks.length - 1, parts: g.map(s => s.data), bytes: g.reduce((n, s) => n + s.size, 0) }); }
+  for (const tr of m.tracks) if (tr !== m.video) { const c = chunkTable(u, tr.trak); tr.offsets = new Array(c.chunks.length); c.chunks.forEach((q, k) => pieces.push({ t: c.dts[q.first] / c.scale, track: tr, k, parts: [m.file.slice(q.offset, q.offset + q.bytes)], bytes: q.bytes })); }
+  m.video.offsets = new Array(vChunks.length); pieces.sort((p, q) => p.t - q.t);
+  const offsetsBox = L => { if (!big) return box("stco", ints(0, L.length, ...L.map(x => x || 0))); const b = new Uint8Array(8 + L.length * 8), d = viewOf(b); d.setUint32(4, L.length); L.forEach((x, i) => d.setBigUint64(8 + i * 8, BigInt(x || 0))); return box("co64", b); };
+  const entry = new Uint8Array(78), e = viewOf(entry); e.setUint16(6, 1); e.setUint16(24, v.w); e.setUint16(26, v.h); e.setUint32(28, 0x480000); e.setUint32(32, 0x480000); e.setUint16(40, 1); e.setUint16(74, 24); e.setInt16(76, -1);
+  const stbl = () => box("stbl", box("stsd", ints(0, 1), box("avc1", entry, box("avcC", avcC), ...v.keep)), box("stts", ints(0, stts.length, ...stts.flat())), ...(first ? [box("ctts", ints(first < 0 ? 1 << 24 : 0, 1, order.length, first))] : []),
+    box("stss", ints(0, order.filter(s => s.key).length, ...order.map((s, i) => s.key ? i + 1 : 0).filter(Boolean))), box("stsc", ints(0, ...(r => [r.length, ...r.flat()])(vChunks.map((c, i) => [i + 1, c, 1]).filter((r, i, L) => !i || L[i - 1][1] !== r[1])))), box("stsz", ints(0, 0, order.length, ...order.map(s => s.size))), offsetsBox(m.video.offsets));
+  const copy = (b, tr) => { if (b.type === "stbl" && tr === m.video) return stbl(); if ((b.type === "stco" || b.type === "co64") && tr) return offsetsBox(tr.offsets); if (["trak", "mdia", "minf", "stbl"].includes(b.type)) { const t = b.type === "trak" ? m.tracks.find(x => x.trak.start === b.start) : tr; return box(b.type, ...boxesIn(u, b.body, b.end).map(c => copy(c, t))); } return u.subarray(b.start, b.end); };
+  const build = () => box("moov", ...m.kids.map(k => copy(k, null))), ftyp = m.ftyp || box("ftyp", new TextEncoder().encode("isom"), ints(512), new TextEncoder().encode("isomiso2avc1mp41"));
+  const data = pieces.reduce((n, q) => n + q.bytes, 0), head = big ? 16 : 8; let at = ftyp.length + build().length + head; for (const q of pieces) { q.track.offsets[q.k] = at; at += q.bytes; }
+  const mdat = new Uint8Array(head), d = viewOf(mdat); d.setUint32(0, big ? 1 : data + 8); for (let i = 0; i < 4; i++) mdat[4 + i] = "mdat".charCodeAt(i); if (big) d.setBigUint64(8, BigInt(data + 16));
+  return new Blob([ftyp, build(), mdat, ...pieces.flatMap(q => q.parts)], { type: "video/mp4" });
+}
+
+async function removeStarFromVideo(file, tell, stopped = () => false) {
+  if (typeof VideoEncoder === "undefined" || typeof VideoDecoder === "undefined") throw fail("browser", "This browser cannot edit video. Use a current version of Chrome, Edge or Safari on a computer.");
+  const m = await openMp4(file), v = videoSamples(m); if (v.turned) throw fail("turned", "This video is stored sideways, as phones often do. Export it again from a video editor, then add it here."); if (v.w % 2 || v.h % 2) throw fail("size", "This video has an odd width or height, which is not supported.");
+  const ok = await VideoDecoder.isConfigSupported({ codec: v.codec, codedWidth: v.w, codedHeight: v.h, ...(v.description ? { description: v.description } : {}) }).catch(() => ({})); if (!ok.supported) throw fail("codec", `This browser cannot read ${v.name} video. Export it as H.264 MP4.`);
+  const times = new Map(); for (const s of v.list) { s.us = Math.round(s.cts * 1e6 / v.scale); times.set(s.us, s); }
+  tell("study", 0); const look = all => studyStar(file, v, p => tell("study", p), stopped, all), star = await look(false).catch(e => { if (e.code !== "decode") throw e; return look(true); }); if (stopped()) throw fail("stopped", "Stopped."); if (!star) throw fail("nostar", "No Gemini star was found in the bottom right corner of this video. Nothing was changed.");
+  const fps = Math.min(120, v.list.length / v.seconds), bytes = v.list.reduce((n, s) => n + s.size, 0), bitrate = Math.round(Math.min(8e7, Math.max(bytes * 8 / v.seconds * 1.6, v.w * v.h * fps * 0.1))), cfg = await encoderFor(v, fps, bitrate);
+  const out = []; let avcC = null, error = null, plan = null, spare = null, count = 0, lastKey = -1e12;
+  const enc = new VideoEncoder({ output: (c, meta) => { if (meta && meta.decoderConfig && meta.decoderConfig.description) { const x = meta.decoderConfig.description; avcC = x instanceof ArrayBuffer ? new Uint8Array(x.slice(0)) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength).slice(); } const b = new Uint8Array(c.byteLength); c.copyTo(b); const s = times.get(c.timestamp); out.push({ cts: s.cts, dur: s.dur, key: c.type === "key", size: b.length, data: b }); }, error: e => { error = error || fail("encode", "The browser could not save this video."); } });
+  try {
+    enc.configure(cfg);
+    await decodeRun(file, v, v.list, async f => {
+      if (error) throw error; const q = await planes(f, spare); spare = q.buf; if (!plan) plan = starPlan(star, f.colorSpace && f.colorSpace.fullRange ? 0 : 16, f.colorSpace && f.colorSpace.fullRange ? 255 : 235); plan(q);
+      const key = f.timestamp - lastKey >= 2e6; if (key) lastKey = f.timestamp; const nf = new VideoFrame(q.buf, { format: q.format, codedWidth: q.w, codedHeight: q.h, layout: q.lay, timestamp: f.timestamp, duration: f.duration || undefined, colorSpace: f.colorSpace }); enc.encode(nf, { keyFrame: key }); nf.close();
+      while (enc.encodeQueueSize > 4 && !error && !stopped()) await new Promise(r => setTimeout(r, 2)); tell("clean", ++count / v.list.length);
+    }, stopped);
+    if (stopped()) throw fail("stopped", "Stopped."); await enc.flush(); if (error) throw error;
+  } finally { if (enc.state !== "closed") enc.close(); }
+  if (!out.length || !avcC) throw fail("encode", "The browser could not save this video."); tell("write", 1);
+  return { blob: writeMp4(m, v, out, avcC), star: { x: star.x, y: star.y, size: star.size, strength: star.A, light: star.P, match: star.c, move: star.move }, info: { w: v.w, h: v.h, fps, seconds: v.seconds, codec: v.name, framesIn: v.list.length, framesOut: out.length, audio: m.tracks.filter(t => t.kind === "soun").length, bitrate } };
+}
+return removeStarFromVideo;
+})();
+</script>
 <script>
 // ---- A small zip writer: files are stored as they are, since PNG and JPG are already packed ----
 const CRC = Array.from({ length: 256 }, (_, i) => { let c = i; for (let b = 0; b < 8; b++) c = (c >>> 1) ^ (c & 1 ? 0xEDB88320 : 0); return c >>> 0; });
@@ -519,6 +757,7 @@ async function clean(px, w, h, hint, lossy) {
 // ---- Images ----
 const items = []; let cur = null, fmt = "png", picking = false, running = false;
 function addFiles(files) {
+  files = [...files]; if (videoTool.take(files)) return;
   const fs = [...files].filter(f => /^image\/(png|jpe?g|webp)$/.test(f.type)); if (!fs.length) { if (files.length) toast("Only PNG, JPG and WebP images work here"); return; }
   const first = !items.length; for (const file of fs) { const it = { file, state: "wait", undo: [], blobs: {} }; items.push(it); thumb(it); }
   $("start").hidden = true; $("work").hidden = false; if (first) { scrollTo(0, 0); select(items[0]); } refresh(); pump();
@@ -676,6 +915,82 @@ function demoPaint() {
 new ResizeObserver(demoFit).observe(demo);
 demo.addEventListener("pointerdown", e => { dHeld = true; demo.setPointerCapture(e.pointerId); const r = demo.getBoundingClientRect(), mv = v => { dd = clamp((v.clientX - r.left) / r.width, 0, 1); demoPaint(); }; mv(e); demo.onpointermove = mv; }); demo.onpointerup = demo.onpointercancel = () => { demo.onpointermove = null; };
 if (!calm) { const t0 = performance.now(), sway = t => { if (dHeld) return; if (!$("start").hidden && !document.hidden) { dd = 0.73 + 0.2 * Math.cos((t - t0) / 1500); demoPaint(); } requestAnimationFrame(sway); }; requestAnimationFrame(sway); }
+
+// ---- Access to the video tool ----
+// Free for now. When payment exists: set mode to "locked" and make unlocked() ask your own server whether this person has paid.
+// This page runs on the visitor's device, so a check made only here can be bypassed. The paid check has to happen on a server.
+const VIDEO_ACCESS = { mode: "free", async unlocked() { return false; } };
+const mayUseVideo = async () => VIDEO_ACCESS.mode === "free" || await VIDEO_ACCESS.unlocked().catch(() => false);
+
+const videoTool = (() => {
+  const A = $("vA"), B = $("vB"), stageV = $("vstage"), boxV = $("vbox"), VIEWS = ["start", "work", "vstart", "vwork"], ICON = { play: '<svg viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12" stroke-width="3"/></svg>', on: '<svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8zM13 7.5a4 4 0 0 1 0 5M15.5 5a7.5 7.5 0 0 1 0 10"/></svg>', off: '<svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8zM13 8l4 4M17 8l-4 4"/></svg>' };
+  let job = null, d = 0.5, zoom = "full", cam = { k: 1, x: 0, y: 0 }, worker = null, dragging = false, resume = false;
+  const go = id => { for (const v of VIEWS) $(v).hidden = v !== id; scrollTo(0, 0); };
+  const inVideo = () => !$("vstart").hidden || !$("vwork").hidden, clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  async function gate() { const ok = await mayUseVideo(); $("vlock").hidden = ok; $("vdrop").hidden = !ok; $("vfree").hidden = VIDEO_ACCESS.mode !== "free"; return ok; }
+
+  // The work runs in the background, so the page stays responsive
+  function run(file, tell) {
+    let stop = false; const j = { cancel() { stop = true; } };
+    j.done = new Promise((yes, no) => {
+      const here = () => removeStarFromVideo(file, tell, () => stop).then(yes, no); let started = false;
+      try {
+        const src = $("engine").textContent + "\n" + $("vengine").textContent + "\nonmessage = e => removeStarFromVideo(e.data, (s, p) => postMessage({ s, p })).then(r => postMessage({ r }), x => postMessage({ x: { code: x.code, message: x.message } }));", url = URL.createObjectURL(new Blob([src], { type: "text/javascript" })), w = new Worker(url); worker = w;
+        const end = () => { w.terminate(); URL.revokeObjectURL(url); if (worker === w) worker = null; };
+        w.onmessage = e => { started = true; const m = e.data; if (m.s) return tell(m.s, m.p); end(); m.r ? yes(m.r) : no(Object.assign(new Error(m.x.message), { code: m.x.code })); };
+        w.onerror = e => { e.preventDefault(); end(); started ? no(new Error("The video tool stopped. It may have run out of memory.")) : here(); };
+        j.cancel = () => { stop = true; end(); no(Object.assign(new Error("Stopped."), { code: "stopped" })); }; w.postMessage(file);
+      } catch (e) { here(); }
+    });
+    return j;
+  }
+  const progress = p => { $("vprog").firstChild.style.transform = `scaleX(${p})`; $("vprog").setAttribute("aria-valuenow", Math.round(p * 100)); };
+  function say(title, msg, state) { $("vtitle").innerHTML = ""; $("vtitle").append(title); if (state === "done") { const s = document.createElement("span"); s.className = "red"; s.textContent = "."; $("vtitle").append(s); } $("vmsg").textContent = msg; $("vprog").hidden = state !== "busy"; $("vcancel").hidden = state !== "busy"; $("vsave").hidden = state === "busy"; $("vsave").disabled = state !== "done"; }
+  function drop() { if (job) { job.over = true; if (job.run) job.run.cancel(); for (const u of [job.before, job.after]) if (u) URL.revokeObjectURL(u); } job = null; for (const v of [A, B]) { v.pause(); v.removeAttribute("src"); v.load(); } }
+
+  async function open(file) {
+    if (!await gate()) { drop(); go("vstart"); return; }
+    if (file.size > 1e9) { toast("This draft handles videos up to 1 GB"); return; }
+    drop(); const j = job = { file, before: URL.createObjectURL(file), after: "", r: null, over: false }; d = 0.5; zoom = "full"; go("vwork"); $("vname").textContent = $("vname").title = file.name; $("vinfo").textContent = mb(file.size);
+    A.muted = true; A.src = j.before; icons(); frame(); progress(0); say("Studying the star", "Reading the video to measure it.", "busy"); const t0 = performance.now();
+    j.run = run(file, (s, p) => { if (j.over) return; if (s === "study") progress(p * 0.25); else if (s === "clean") { progress(0.25 + p * 0.74); const left = p > 0.08 ? (performance.now() - (j.t1 = j.t1 || performance.now())) / (p - (j.p1 = j.p1 || p) || 1) * (1 - p) / 1000 : 0; say("Removing the star", p > 0.12 && left > 1 ? `About ${left < 60 ? Math.ceil(left) + " seconds" : Math.ceil(left / 60) + " min"} left.` : "Working through every frame.", "busy"); } else progress(1); });
+    try {
+      const r = await j.run.done; if (j.over) return; j.r = r; j.after = URL.createObjectURL(r.blob); j.took = (performance.now() - t0) / 1000; const at = A.currentTime; A.src = j.after; B.src = j.before; A.muted = false; A.currentTime = B.currentTime = at; icons();
+      const i = r.info; $("vinfo").textContent = `${i.w} × ${i.h} px, ${clock(i.seconds)}, ${mb(r.blob.size)} MP4`; const lost = i.framesIn - i.framesOut;
+      say("Star removed", lost ? `Play it to check: ${lost} of ${i.framesIn} frames could not be read.` : i.audio ? "Play it and drag the slider to compare. The original sound is kept." : "Play it and drag the slider to compare. This video has no sound.", "done"); view("star");
+    } catch (e) { if (j.over) return; j.run = null; if (e.code === "stopped") return leave(); say(e.code === "nostar" ? "No star found" : "Can't clean this video", e.code ? e.message : "Something went wrong while working on this video. Your original file is not changed.", "error"); frame(); }
+  }
+  function leave() { drop(); go("vstart"); gate(); }
+
+  // ---- Preview: two players kept in step, the original on top, cut off at the slider ----
+  const ready = () => job && job.r;
+  function view(z) { zoom = z; $("vzStar").setAttribute("aria-pressed", z === "star"); $("vzFull").setAttribute("aria-pressed", z === "full"); d = null; frame(); }
+  function frame() {
+    const W = stageV.clientWidth, H = stageV.clientHeight, w = A.videoWidth, h = A.videoHeight; stageV.classList.toggle("on", !!ready()); for (const id of ["vsplit", "vlB", "vlA", "vzoom"]) $(id).hidden = !ready(); B.hidden = !ready(); if (!w || !W) return;
+    const fit = Math.min(W / w, H / h), s = ready() ? job.r.star : null; let k = fit, x = w / 2, y = h / 2; if (zoom === "star" && s) { k = Math.max(fit, 0.28 * Math.min(W, H) / s.size); const hold = (v, len, n) => len * k <= n ? len / 2 : clamp(v, n / 2 / k, len - n / 2 / k); x = hold(s.x, w, W); y = hold(s.y, h, H); }
+    cam = { k, x: W / 2 - x * k, y: H / 2 - y * k }; if (d === null) d = s ? clamp((s.x * k + cam.x) / W, 0.03, 0.97) : 0.5; boxV.style.cssText = `width:${w}px;height:${h}px;transform:translate(${cam.x}px,${cam.y}px) scale(${k})`; cutAt();
+  }
+  function cutAt() { const W = stageV.clientWidth, edge = clamp((d * W - cam.x) / cam.k, 0, A.videoWidth || 0); B.style.clipPath = `inset(0 calc(100% - ${edge}px) 0 0)`; $("vsplit").style.left = d * 100 + "%"; $("vsplit").setAttribute("aria-valuenow", Math.round(d * 100)); $("vlB").style.opacity = d * W > 104 ? 1 : 0; $("vlA").style.opacity = (1 - d) * W > 96 ? 1 : 0; }
+  function icons() { $("vplay").innerHTML = A.paused ? ICON.play : ICON.pause; $("vplay").setAttribute("aria-label", A.paused ? "Play" : "Pause"); $("vmute").innerHTML = A.muted ? ICON.off : ICON.on; $("vmute").setAttribute("aria-label", A.muted ? "Turn sound on" : "Mute"); }
+  function step() { if (!job) return; const T = A.duration || 0; if (!dragging) $("vseek").value = T ? A.currentTime / T * 1000 : 0; $("vtime").textContent = `${clock(A.currentTime)} / ${clock(T)}`; if (ready() && B.readyState > 1) { const off = A.currentTime - B.currentTime; if (A.paused || A.ended) { if (Math.abs(off) > 0.004 && !B.seeking) B.currentTime = A.currentTime; } else if (Math.abs(off) > 0.15 && !B.seeking) B.currentTime = A.currentTime + 0.03; else B.playbackRate = clamp(1 + off * 2, 0.8, 1.25); } if (!A.paused) requestAnimationFrame(step); }
+  function play() { if (!job) return; if (A.paused) { if (A.ended) A.currentTime = 0; A.play().catch(() => {}); } else A.pause(); }
+  A.addEventListener("play", () => { if (ready()) { B.currentTime = A.currentTime; B.play().catch(() => {}); } icons(); requestAnimationFrame(step); }); A.addEventListener("pause", () => { B.pause(); icons(); step(); }); A.addEventListener("ended", () => { B.pause(); icons(); step(); });
+  A.addEventListener("loadedmetadata", () => { frame(); step(); }); A.addEventListener("seeked", step); B.addEventListener("loadeddata", step); $("vplay").onclick = play; $("vmute").onclick = () => { A.muted = !A.muted; icons(); };
+  $("vseek").addEventListener("input", e => { if (!dragging) { dragging = true; resume = !A.paused; A.pause(); } A.currentTime = e.target.value / 1000 * (A.duration || 0); $("vtime").textContent = `${clock(A.currentTime)} / ${clock(A.duration || 0)}`; }); $("vseek").addEventListener("change", () => { dragging = false; if (resume) A.play().catch(() => {}); resume = false; });
+  stageV.addEventListener("pointerdown", e => { if (e.button || !ready() || e.target.closest("button")) return; const r = stageV.getBoundingClientRect(), mv = v => { d = clamp((v.clientX - r.left) / r.width, 0, 1); cutAt(); }; stageV.setPointerCapture(e.pointerId); mv(e); const up = () => { stageV.removeEventListener("pointermove", mv); for (const t of ["pointerup", "pointercancel"]) stageV.removeEventListener(t, up); }; stageV.addEventListener("pointermove", mv); for (const t of ["pointerup", "pointercancel"]) stageV.addEventListener(t, up); });
+  $("vsplit").addEventListener("keydown", e => { const s = { ArrowLeft: -0.02, ArrowRight: 0.02, Home: -1, End: 1 }[e.key]; if (!s) return; e.preventDefault(); d = clamp(d + s, 0, 1); cutAt(); }); $("vzStar").onclick = () => view("star"); $("vzFull").onclick = () => view("full"); new ResizeObserver(() => { if (job) frame(); }).observe(stageV);
+  addEventListener("keydown", e => { if (e.key === " " && !$("vwork").hidden && !e.target.closest("button,input")) { e.preventDefault(); play(); } });
+
+  $("vsave").onclick = async () => { if (!ready()) return; const r = await save(job.file.name.replace(/\.[^.]+$/, "").replace(/(-no-star)+$/, "") + "-no-star.mp4", job.r.blob); if (r === "saved") { job.saved = true; toast("Video saved"); } else if (r === "busy") toast("Finish the other save first"); else if (r !== "declined") toast("Could not save here. Open this page in Chrome and try again."); };
+  const sure = b => { if (ready() && !job.saved && !b.dataset.sure) { b.dataset.sure = 1; toast("This video is not saved. Press again to leave it."); setTimeout(() => delete b.dataset.sure, 4000); return false; } delete b.dataset.sure; return true; };
+  $("vcancel").onclick = leave; $("vhome").onclick = e => { if (sure(e.currentTarget)) leave(); }; $("vnew").onclick = e => { if (sure(e.currentTarget)) $("vfile").click(); };
+  $("vchoose").onclick = () => $("vfile").click(); $("vdrop").onclick = e => { if (e.target.id !== "vchoose") $("vfile").click(); }; $("vfile").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) open(f); };
+  for (const b of document.querySelectorAll("[data-tab]")) b.onclick = () => { if (b.dataset.tab === "video") { go("vstart"); gate(); } else { go("start"); demoFit(); } };
+  return {
+    // Called with every dropped, pasted or chosen file. Takes videos, and leaves images to the image tool.
+    take(files) { const isV = f => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm|mkv|avi)$/i.test(f.name), isI = f => /^image\/(png|jpe?g|webp)$/.test(f.type), v = files.find(isV); if (files.some(isI)) { if (inVideo()) { if (ready() && !job.saved) { toast("Save this video first, or press New video"); return true; } drop(); go(items.length ? "work" : "start"); } return false; } if (!v) return false; if (!$("work").hidden) { toast("Finish your images first, then open Video from the start page"); return true; } open(v); return true; }
+  };
+})();
 </script>
 </body>
 </html>
